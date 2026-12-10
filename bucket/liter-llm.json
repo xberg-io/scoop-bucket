@@ -7,7 +7,7 @@
   "architecture": {
     "64bit": {
       "url": "https://github.com/xberg-io/liter-llm/releases/download/v3.0.3/liter-llm-3.0.3-x86_64-pc-windows-msvc.zip",
-      "hash": "c445db55703d33bf63ec52d2d17b973a24b6bf42783635d15e00f25ae493bf2c",
+      "hash": "cc6060ca6855f632b55e5dc5519858d052d88acff411546a34bd1c2f96d9d3fc",
       "extract_dir": "liter-llm-3.0.3-x86_64-pc-windows-msvc"
     }
   },

@@ -1,13 +1,13 @@
 {
   "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
-  "version": "4.0.3",
+  "version": "4.0.2",
   "description": "High-performance HTML to Markdown converter powered by Rust",
   "homepage": "https://github.com/xberg-io/html-to-markdown",
   "license": "MIT",
   "architecture": {
     "64bit": {
-      "url": "https://github.com/xberg-io/html-to-markdown/releases/download/v4.0.3/cli-x86_64-pc-windows-msvc.zip",
-      "hash": "1c2166caa4a704dc7a24ab1f54ff4e25e2d4757174ea3ada4d7a4c9bb33d0592",
+      "url": "https://github.com/xberg-io/html-to-markdown/releases/download/v4.0.2/cli-x86_64-pc-windows-msvc.zip",
+      "hash": "2a2d012a5149b797526e6226f276530deb1d09fce8f6e4ec7143dd0e84d6ac04",
       "extract_dir": "cli-x86_64-pc-windows-msvc"
     }
   },

@@ -1,4 +1,4 @@
-required_version = ">=0.36.0"
+required_version = ">=0.40.0"
 
 # Mirrors xberg-io/homebrew-tap's poly.toml, minus the Ruby tooling (no formulae here)
 # and minus its Formula/** lint exclusions. bucket/*.json is deliberately NOT excluded:
@@ -13,14 +13,10 @@ required_version = ">=0.36.0"
 stages = ["pre-commit"]
 
 [hooks.builtin]
-lint = { exclude = ["**/*.lock", "/.ai-rulez/.generated-manifest.json"] }
-fmt = { exclude = ["**/*.lock", "/.ai-rulez/.generated-manifest.json"] }
+lint = { enabled = true }
+fmt = { enabled = true }
 commit = { stages = ["commit-msg"] }
-file_safety = { exclude = ["**/*.lock", "/.ai-rulez/.generated-manifest.json"] }
-
-# --- catalog tools (standalone binaries, PATH-probed) ---
-[tools.shfmt]
-enabled = true
+file_safety = { enabled = true }
 
 [tools.actionlint]
 enabled = true
@@ -32,7 +28,7 @@ revision = "v5"
 hooks = ["ai-rulez-validate"]
 
 [discovery]
-exclude = ["/.ai-rulez/.generated-manifest.json", "/.mcp.json"]
+exclude = ["/.ai-rulez/.generated-manifest.json", "/.mcp.json", "**/*.lock"]
 
 [engines.typos]
 # typos is opt-in in poly v2; this keeps the v1 default (on).

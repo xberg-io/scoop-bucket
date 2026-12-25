@@ -6,14 +6,14 @@ Every manifest in this repository is written by the source repository's release
 pipeline, through the `xberg-io/actions/publish-scoop-manifests` action. Each source
 repo owns exactly one manifest and holds the template that produces it:
 
-| Manifest | Written by | Template |
-|----------|-----------|----------|
-| `bucket/xberg.json` (not published yet) | `xberg-io/xberg` | `scripts/publish/xberg.json.tmpl` |
-| `bucket/crawlberg.json` | `xberg-io/crawlberg` | `scripts/publish/crawlberg.json.tmpl` |
-| `bucket/html-to-markdown.json` | `xberg-io/html-to-markdown` | `scripts/publish/html-to-markdown.json.tmpl` |
-| `bucket/liter-llm.json` | `xberg-io/liter-llm` | `scripts/publish/liter-llm.json.tmpl` |
-| `bucket/ts-pack.json` | `xberg-io/tree-sitter-language-pack` | `scripts/publish/ts-pack.json.tmpl` |
-| `bucket/alef.json` | `xberg-io/alef` | `scripts/publish/alef.json.tmpl` |
+| Manifest                                | Written by                           | Template                                     |
+| --------------------------------------- | ------------------------------------ | -------------------------------------------- |
+| `bucket/xberg.json` (not published yet) | `xberg-io/xberg`                     | `scripts/publish/xberg.json.tmpl`            |
+| `bucket/crawlberg.json`                 | `xberg-io/crawlberg`                 | `scripts/publish/crawlberg.json.tmpl`        |
+| `bucket/html-to-markdown.json`          | `xberg-io/html-to-markdown`          | `scripts/publish/html-to-markdown.json.tmpl` |
+| `bucket/liter-llm.json`                 | `xberg-io/liter-llm`                 | `scripts/publish/liter-llm.json.tmpl`        |
+| `bucket/ts-pack.json`                   | `xberg-io/tree-sitter-language-pack` | `scripts/publish/ts-pack.json.tmpl`          |
+| `bucket/alef.json`                      | `xberg-io/alef`                      | `scripts/publish/alef.json.tmpl`             |
 
 A hand-edit here survives only until that repository's next release, which overwrites
 the file wholesale. Fix the template in the source repository instead.
@@ -42,7 +42,7 @@ release pipeline pushes.
 - **`hash`** — SHA256 of the exact `.zip` at `url`, computed by the publish action from
   the downloaded asset. Scoop verifies it on every install; a wrong hash makes the app
   uninstallable for everyone.
-- **`extract_dir`** — the directory *inside* the zip that Scoop should treat as the app
+- **`extract_dir`** — the directory _inside_ the zip that Scoop should treat as the app
   root. This is not cosmetic: get it wrong and `bin` resolves to nothing.
 - **`bin`** — must be `<manifest filename>.exe`. Scoop names the app after the file, not
   after anything inside it, and CI enforces the match.
@@ -52,14 +52,14 @@ release pipeline pushes.
 The six repositories do not package their Windows zips identically, so the value
 differs and cannot be derived from a rule:
 
-| App | Zip layout | `extract_dir` |
-|-----|-----------|---------------|
-| `crawlberg` | nested, dir named after the asset | `crawlberg-cli-x86_64-pc-windows-msvc` |
-| `html-to-markdown` | nested, dir named after the asset | `cli-x86_64-pc-windows-msvc` |
-| `liter-llm` | nested, **version in the dir name** | the concrete version when rendered (`liter-llm-<version>-x86_64-pc-windows-msvc`), literal `liter-llm-$version-x86_64-pc-windows-msvc` in `autoupdate` |
-| `ts-pack` | **flat — the `.exe` is at the zip root**; ships `64bit` and `arm64` | omitted |
-| `alef` | nested, dir named after the asset | `alef-x86_64-pc-windows-msvc` |
-| `xberg` | nested, dir named after the asset (no `bucket/xberg.json` published yet) | `xberg-cli-x86_64-pc-windows-msvc` |
+| App                | Zip layout                                                               | `extract_dir`                                                                                                                                          |
+| ------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `crawlberg`        | nested, dir named after the asset                                        | `crawlberg-cli-x86_64-pc-windows-msvc`                                                                                                                 |
+| `html-to-markdown` | nested, dir named after the asset                                        | `cli-x86_64-pc-windows-msvc`                                                                                                                           |
+| `liter-llm`        | nested, **version in the dir name**                                      | the concrete version when rendered (`liter-llm-<version>-x86_64-pc-windows-msvc`), literal `liter-llm-$version-x86_64-pc-windows-msvc` in `autoupdate` |
+| `ts-pack`          | **flat — the `.exe` is at the zip root**; ships `64bit` and `arm64`      | omitted                                                                                                                                                |
+| `alef`             | nested, dir named after the asset                                        | `alef-x86_64-pc-windows-msvc`                                                                                                                          |
+| `xberg`            | nested, dir named after the asset (no `bucket/xberg.json` published yet) | `xberg-cli-x86_64-pc-windows-msvc`                                                                                                                     |
 
 ## `$version` in `autoupdate`
 

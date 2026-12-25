@@ -27,13 +27,13 @@ bucket you have installed provides an app by the same name.
 
 ## Apps
 
-| App | What it does | Architectures | Source |
-|-----|--------------|---------------|--------|
-| `crawlberg` | Web crawling and scraping, with headless-Chrome fallback | 64bit | [crawlberg](https://github.com/xberg-io/crawlberg) |
-| `html-to-markdown` | Fast, lossless HTML→Markdown conversion | 64bit | [html-to-markdown](https://github.com/xberg-io/html-to-markdown) |
-| `liter-llm` | LLM API client, OpenAI-compatible proxy, and MCP server | 64bit | [liter-llm](https://github.com/xberg-io/liter-llm) |
-| `ts-pack` | Tree-sitter grammars and code-intelligence primitives | 64bit, arm64 | [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack) |
-| `alef` | Polyglot binding generator for Rust libraries | 64bit | [alef](https://github.com/xberg-io/alef) |
+| App                | What it does                                             | Architectures | Source                                                                             |
+| ------------------ | -------------------------------------------------------- | ------------- | ---------------------------------------------------------------------------------- |
+| `crawlberg`        | Web crawling and scraping, with headless-Chrome fallback | 64bit         | [crawlberg](https://github.com/xberg-io/crawlberg)                                 |
+| `html-to-markdown` | Fast, lossless HTML→Markdown conversion                  | 64bit         | [html-to-markdown](https://github.com/xberg-io/html-to-markdown)                   |
+| `liter-llm`        | LLM API client, OpenAI-compatible proxy, and MCP server  | 64bit         | [liter-llm](https://github.com/xberg-io/liter-llm)                                 |
+| `ts-pack`          | Tree-sitter grammars and code-intelligence primitives    | 64bit, arm64  | [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack) |
+| `alef`             | Polyglot binding generator for Rust libraries            | 64bit         | [alef](https://github.com/xberg-io/alef)                                           |
 
 `ts-pack` is the only app with a native arm64 Windows build. The rest install their
 64bit build, which Windows on ARM runs under emulation.

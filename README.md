@@ -34,13 +34,10 @@ bucket you have installed provides an app by the same name.
 | `liter-llm`        | LLM API client, OpenAI-compatible proxy, and MCP server  | 64bit         | [liter-llm](https://github.com/xberg-io/liter-llm)                                 |
 | `ts-pack`          | Tree-sitter grammars and code-intelligence primitives    | 64bit, arm64  | [tree-sitter-language-pack](https://github.com/xberg-io/tree-sitter-language-pack) |
 | `alef`             | Polyglot binding generator for Rust libraries            | 64bit         | [alef](https://github.com/xberg-io/alef)                                           |
+| `xberg`            | Document intelligence CLI                                | 64bit         | [xberg](https://github.com/xberg-io/xberg)                                         |
 
 `ts-pack` is the only app with a native arm64 Windows build. The rest install their
 64bit build, which Windows on ARM runs under emulation.
-
-`xberg` itself is not yet published here. Its Windows binary imports
-`onnxruntime.dll`, and no released archive bundles that DLL yet — the fix is on the
-source repo's main branch, so the manifest lands with the next `xberg` release.
 
 ## Runtime requirements
 
